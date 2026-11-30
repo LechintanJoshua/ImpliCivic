@@ -3,3 +3,10 @@ bin/
 *.exe
 /api
 .DS_Store
+
+# Frontend (Vite + React)
+web/node_modules/
+web/dist/
+web/.env
+web/.env.*.local
+*.tsbuildinfo
