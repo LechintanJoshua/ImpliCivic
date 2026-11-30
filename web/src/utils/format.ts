@@ -18,6 +18,7 @@ export const DATASET_CATEGORIES = ['parcare', 'reciclare', 'transport'] as const
 
 export const INCIDENT_CATEGORIES = [
   'infrastructura',
+  'carosabil',
   'deseuri',
   'iluminat',
   'parcare',
