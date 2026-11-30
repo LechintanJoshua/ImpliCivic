@@ -55,6 +55,25 @@ Acest document centralizeaza scenariile de testare rulate asupra API-ului de bac
 | T17 | Listare sesizari dupa actualizare (fara filtru) | `GET /api/incidents` | `200 OK` cu lista sesizarilor | **Trecut** (`200 OK`, returneaza sesizarea #2) |
 | T18 | Export CSV cu date si export gol | `GET /api/admin/incidents/export` si `?status=REZOLVAT` cu token `admin` | `200 OK` (`text/csv`), cu antet + randuri; la 0 potriviri doar antetul | **Trecut** (`251` bytes cu date; `106` bytes doar linia de antet la `?status=REZOLVAT`) |
 
+### 2.5. Testare Frontend, Validari Client-Side & Integrare E2E (`Vite Proxy -> API -> DB`)
+| Nr. | Scenariu | Verificare / Flux | Rezultat asteptat | Rezultat obtinut |
+| :--- | :--- | :--- | :--- | :--- |
+| F1 | Verificare stricta TypeScript & build | `npm run typecheck` (`tsc --noEmit`) si `npm run build` in `web/` | 0 erori de tipizare; bundle generat in `web/dist/` | **Trecut** (0 erori, `68` module transformate) |
+| F2 | Validari client-side & formattere | Testare unitara pe `validateLoginForm`, `validateRegisterForm`, `validateIncidentForm` (titlu max `200` caractere Unicode, coordonate GPS `[-90, 90]` / `[-180, 180]`), `buildQueryString` | Respinge email invalid, parola `<6` / `>72` caractere, titlu `>200` caractere, coordonate invalide | **Trecut** (toate asertiunile trecute) |
+| E1 | Proxy Vite (`/api/health`) | `GET http://localhost:5173/api/health` prin `vite.config.ts` catre `:8080` | `200 OK`, `{"status":"ok","db":"connected"}` | **Trecut** (`200 OK` prin proxy) |
+| E2 | Catalog CSV prin proxy (`GET /api/datasets`) | Paginare `limit=5&offset=0`, filtru `category=reciclare&search=Martirilor`, cautare fara potriviri | `5` randuri la paginare, potrivire pe `Martirilor`, `[]` la cautare inexistenta | **Trecut** (`200 OK`) |
+| E3 | Inregistrare & duplicat prin proxy | `POST /api/auth/register` cont nou, apoi reluare cu acelasi email/username | `201 Created` (`role: "citizen"`, fara `password_hash`), apoi `409 Conflict` | **Trecut** (`201` si `409`) |
+| E4 | Autentificare prin proxy | `POST /api/auth/login` cu parola gresita, apoi cu date valide | `401 Unauthorized`, apoi `200 OK` cu token JWT + `user` | **Trecut** (`401` si `200`) |
+| E5 | Creare sesizare (auth vs neauth) | `POST /api/incidents` fara token, apoi cu `Bearer` token | `401 Unauthorized`, apoi `201 Created` (`status: "INREGISTRAT"`) | **Trecut** (`401` si `201`) |
+| E6 | Listare, detalii, `404` si tichete proprii | `GET /api/incidents`, `GET /api/incidents/{id}`, `GET /api/incidents/9999999`, `GET /api/users/me/incidents` | `200 OK`, `200 OK`, `404 Not Found`, `200 OK` cu tichetele user-ului | **Trecut** |
+| E7 | Protectie RBAC pe rute admin (`citizen`) | `PATCH /api/admin/incidents/{id}` si `GET /api/admin/incidents/export` cu token `citizen` | `403 Forbidden` pe ambele rute | **Trecut** (`403 Forbidden`) |
+| E8 | Stergere sesizare proprie (`INREGISTRAT`) | `DELETE /api/incidents/{id}` cu token `citizen`, apoi `GET /api/incidents/{id}` | `204 No Content`, apoi `404 Not Found` | **Trecut** (`204` si `404`) |
+
+### 2.6. Pipeline CI/CD (`.github/workflows/ci.yml`)
+- **`backend`:** ruleaza `go vet ./...`, `go build ./...` si `go test -v ./...` folosind versiunea Go din `go.mod`.
+- **`backend-integration`:** porneste un serviciu `postgres:16`, aplica `internal/db/schema.sql`, compileaza si porneste serverul Go, apoi verifica `GET /api/health`, importul automat din `data/*.csv` (`GET /api/datasets`) si `GET /api/incidents`.
+- **`frontend`:** ruleaza `npm ci`, `npx tsc --noEmit` si `npm run build` in `web/`.
+
 ---
 
 ## 3. Erori Identificate pe Parcurs si Remediate
