@@ -153,8 +153,6 @@
   border-color: var(--color-border);
 }
 
-/* Mobile Controls & Collapsible Drawer */
-
 .navbar__mobile-controls {
   display: none;
   align-items: center;

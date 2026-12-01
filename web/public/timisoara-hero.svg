@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Catedrala Mitropolitană din Timișoara — ilustrație arhitecturală">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c8ea8" />
+      <stop offset="55%" stop-color="#9ca9bb" />
+      <stop offset="100%" stop-color="#c9c2b2" />
+    </linearGradient>
+    <linearGradient id="roofMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#285848" />
+      <stop offset="50%" stop-color="#3c6d56" />
+      <stop offset="100%" stop-color="#1e4237" />
+    </linearGradient>
+    <linearGradient id="wallLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cbbba2" />
+      <stop offset="100%" stop-color="#a89477" />
+    </linearGradient>
+    <linearGradient id="wallDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9f8b6f" />
+      <stop offset="100%" stop-color="#7c6a52" />
+    </linearGradient>
+    <pattern id="tiles" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M8 0 L16 8 L8 16 L0 8 Z" fill="none" stroke="#d4a73d" stroke-width="1.2" opacity="0.55" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="520" fill="url(#sky)" />
+
+  <path d="M0 390 Q200 365 400 385 T800 375 L800 520 L0 520 Z" fill="#89929b" opacity="0.35" />
+
+  <g transform="translate(275, 190)">
+    <polygon points="36,0 56,95 16,95" fill="url(#roofMain)" />
+    <polygon points="36,0 56,95 16,95" fill="url(#tiles)" />
+    <rect x="20" y="95" width="32" height="120" fill="url(#wallDark)" />
+    <path d="M36,-22 L36,2 M30,-14 L42,-14" stroke="#d4a73d" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  <g transform="translate(525, 175)">
+    <polygon points="40,0 64,105 16,105" fill="url(#roofMain)" />
+    <polygon points="40,0 64,105 16,105" fill="url(#tiles)" />
+    <rect x="20" y="105" width="40" height="145" fill="url(#wallLight)" />
+    <rect x="33" y="128" width="14" height="32" rx="7" fill="#3a332a" opacity="0.65" />
+    <path d="M40,-24 L40,2 M34,-15 L46,-15" stroke="#d4a73d" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  <g transform="translate(362, 58)">
+    <path d="M58,-28 L58,6 M48,-17 L68,-17" stroke="#e5b842" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="58" cy="8" r="4.5" fill="#e5b842" />
+
+    <polygon points="58,12 90,138 26,138" fill="url(#roofMain)" />
+    <polygon points="58,12 90,138 26,138" fill="url(#tiles)" />
+    <polygon points="22,138 94,138 104,162 12,162" fill="#234c3e" />
+    <polygon points="22,138 94,138 104,162 12,162" fill="url(#tiles)" />
+
+    <rect x="18" y="162" width="80" height="86" fill="url(#wallLight)" />
+    <rect x="18" y="162" width="22" height="86" fill="url(#wallDark)" opacity="0.45" />
+    <rect x="76" y="162" width="22" height="86" fill="url(#wallDark)" opacity="0.35" />
+
+    <rect x="31" y="180" width="12" height="38" rx="6" fill="#2f2a24" opacity="0.7" />
+    <rect x="52" y="176" width="12" height="42" rx="6" fill="#2f2a24" opacity="0.75" />
+    <rect x="73" y="180" width="12" height="38" rx="6" fill="#2f2a24" opacity="0.7" />
+
+    <rect x="-24" y="248" width="164" height="160" fill="url(#wallLight)" />
+    <polygon points="-34,248 150,248 134,226 -18,226" fill="url(#roofMain)" />
+    <polygon points="-34,248 150,248 134,226 -18,226" fill="url(#tiles)" />
+  </g>
+
+  <g transform="translate(215, 250)">
+    <polygon points="32,0 52,72 12,72" fill="url(#roofMain)" />
+    <polygon points="32,0 52,72 12,72" fill="url(#tiles)" />
+    <rect x="14" y="72" width="36" height="120" fill="url(#wallLight)" />
+    <path d="M32,-18 L32,2 M27,-11 L37,-11" stroke="#d4a73d" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <g fill="#5b4d34">
+    <circle cx="48" cy="435" r="78" fill="#6b5530" />
+    <circle cx="135" cy="445" r="74" fill="#52462e" />
+    <circle cx="220" cy="460" r="76" fill="#3f472e" />
+    <circle cx="315" cy="465" r="68" fill="#4f5633" />
+    <circle cx="410" cy="472" r="72" fill="#3a452d" />
+    <circle cx="515" cy="458" r="76" fill="#4b5332" />
+    <circle cx="620" cy="445" r="82" fill="#685531" />
+    <circle cx="730" cy="440" r="88" fill="#4f452d" />
+  </g>
+  <rect x="0" y="455" width="800" height="65" fill="#2d3424" />
+</svg>

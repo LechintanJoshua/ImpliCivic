@@ -1,9 +1,5 @@
 @import './tokens.css';
 
-/* ==========================================================================
-   1. Base Reset & Document Defaults
-   ========================================================================== */
-
 *,
 *::before,
 *::after {
@@ -55,10 +51,6 @@ a:hover {
   color: var(--color-navy-900);
 }
 
-/* ==========================================================================
-   2. Accessibility: Focus States, Skip Link & Screen-Reader Helpers
-   ========================================================================== */
-
 :focus-visible {
   outline: 2.5px solid var(--color-navy-700);
   outline-offset: 2px;
@@ -96,10 +88,6 @@ a:hover {
   top: var(--space-3);
 }
 
-/* ==========================================================================
-   3. Application Shell & Layout Containers
-   ========================================================================== */
-
 .app-layout {
   min-height: 100dvh;
   display: flex;
@@ -126,16 +114,11 @@ a:hover {
   padding-block: var(--space-8);
 }
 
-/* Default container spacing for starter pages until full redesign */
 .app-main > section {
   max-width: var(--container-max);
   margin-inline: auto;
   padding: var(--space-8) var(--space-6);
 }
-
-/* ==========================================================================
-   4. Typography & Page Banners
-   ========================================================================== */
 
 h1,
 h2,
@@ -216,10 +199,6 @@ p:last-child {
 .page-banner :focus-visible {
   outline-color: var(--color-gold-500);
 }
-
-/* ==========================================================================
-   5. Buttons
-   ========================================================================== */
 
 .btn {
   display: inline-flex;
@@ -311,10 +290,6 @@ p:last-child {
   font-size: var(--text-xs);
 }
 
-/* ==========================================================================
-   6. Cards, Callouts & Alerts
-   ========================================================================== */
-
 .card {
   background-color: var(--color-bg-surface);
   border: 1px solid var(--color-border);
@@ -361,10 +336,6 @@ p:last-child {
   border-color: #bdd4e2;
   color: var(--color-navy-900);
 }
-
-/* ==========================================================================
-   7. Status Badges & Ticket Left-Border Accents
-   ========================================================================== */
 
 .status-badge {
   display: inline-flex;
@@ -420,10 +391,6 @@ p:last-child {
   font-weight: 600;
   color: var(--color-navy-700);
 }
-
-/* ==========================================================================
-   8. Form Primitives
-   ========================================================================== */
 
 .form-field {
   display: flex;
@@ -498,10 +465,6 @@ p:last-child {
   color: var(--color-danger-600);
 }
 
-/* ==========================================================================
-   9. Semantic Tables & Starter Layout Compatibility
-   ========================================================================== */
-
 .data-table-wrapper {
   width: 100%;
   overflow-x: auto;
@@ -550,10 +513,6 @@ tbody tr:hover {
   gap: var(--space-3);
   margin: var(--space-4) 0;
 }
-
-/* ==========================================================================
-   10. Responsive Utilities
-   ========================================================================== */
 
 .mobile-only {
   display: none;
