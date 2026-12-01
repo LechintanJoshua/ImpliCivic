@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context';
 import './Navbar.css';
@@ -8,6 +8,7 @@ export function Navbar() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleButtonRef = useRef<HTMLButtonElement>(null);
 
   const isDatasetsActive = pathname === '/' || pathname === '/datasets';
   const isIncidentsActive =
@@ -27,6 +28,7 @@ export function Navbar() {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         setMenuOpen(false);
+        toggleButtonRef.current?.focus();
       }
     }
 
@@ -132,6 +134,7 @@ export function Navbar() {
             <span className="navbar__role-badge">Admin</span>
           )}
           <button
+            ref={toggleButtonRef}
             type="button"
             className="navbar__toggle"
             aria-expanded={menuOpen}

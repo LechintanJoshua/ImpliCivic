@@ -258,6 +258,10 @@ p:last-child {
   color: var(--color-text-on-gold);
 }
 
+.btn--primary:focus-visible {
+  outline-color: var(--color-navy-900);
+}
+
 .btn--navy {
   background-color: var(--color-navy-900);
   color: var(--color-text-on-dark);

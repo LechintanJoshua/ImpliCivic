@@ -82,6 +82,11 @@
   color: var(--color-navy-900);
 }
 
+.navbar__link:focus-visible {
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+
 .navbar__link--active {
   color: var(--color-navy-900);
   font-weight: 600;
