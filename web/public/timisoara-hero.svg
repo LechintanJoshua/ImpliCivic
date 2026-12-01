@@ -23,13 +23,10 @@
     </pattern>
   </defs>
 
-  <!-- Sky -->
   <rect width="800" height="520" fill="url(#sky)" />
 
-  <!-- Subtle distant skyline haze -->
   <path d="M0 390 Q200 365 400 385 T800 375 L800 520 L0 520 Z" fill="#89929b" opacity="0.35" />
 
-  <!-- Left background spire -->
   <g transform="translate(275, 190)">
     <polygon points="36,0 56,95 16,95" fill="url(#roofMain)" />
     <polygon points="36,0 56,95 16,95" fill="url(#tiles)" />
@@ -37,7 +34,6 @@
     <path d="M36,-22 L36,2 M30,-14 L42,-14" stroke="#d4a73d" stroke-width="2.5" stroke-linecap="round" />
   </g>
 
-  <!-- Right secondary spire -->
   <g transform="translate(525, 175)">
     <polygon points="40,0 64,105 16,105" fill="url(#roofMain)" />
     <polygon points="40,0 64,105 16,105" fill="url(#tiles)" />
@@ -46,35 +42,28 @@
     <path d="M40,-24 L40,2 M34,-15 L46,-15" stroke="#d4a73d" stroke-width="2.5" stroke-linecap="round" />
   </g>
 
-  <!-- Central Tall Cathedral Tower (Catedrala Mitropolitana) -->
   <g transform="translate(362, 58)">
-    <!-- Cross -->
     <path d="M58,-28 L58,6 M48,-17 L68,-17" stroke="#e5b842" stroke-width="3.2" stroke-linecap="round" />
     <circle cx="58" cy="8" r="4.5" fill="#e5b842" />
 
-    <!-- Tiered green/gold tiled spire -->
     <polygon points="58,12 90,138 26,138" fill="url(#roofMain)" />
     <polygon points="58,12 90,138 26,138" fill="url(#tiles)" />
     <polygon points="22,138 94,138 104,162 12,162" fill="#234c3e" />
     <polygon points="22,138 94,138 104,162 12,162" fill="url(#tiles)" />
 
-    <!-- Upper octagonal drum -->
     <rect x="18" y="162" width="80" height="86" fill="url(#wallLight)" />
     <rect x="18" y="162" width="22" height="86" fill="url(#wallDark)" opacity="0.45" />
     <rect x="76" y="162" width="22" height="86" fill="url(#wallDark)" opacity="0.35" />
 
-    <!-- Arched windows -->
     <rect x="31" y="180" width="12" height="38" rx="6" fill="#2f2a24" opacity="0.7" />
     <rect x="52" y="176" width="12" height="42" rx="6" fill="#2f2a24" opacity="0.75" />
     <rect x="73" y="180" width="12" height="38" rx="6" fill="#2f2a24" opacity="0.7" />
 
-    <!-- Lower cathedral nave body -->
     <rect x="-24" y="248" width="164" height="160" fill="url(#wallLight)" />
     <polygon points="-34,248 150,248 134,226 -18,226" fill="url(#roofMain)" />
     <polygon points="-34,248 150,248 134,226 -18,226" fill="url(#tiles)" />
   </g>
 
-  <!-- Front smaller decorative tower -->
   <g transform="translate(215, 250)">
     <polygon points="32,0 52,72 12,72" fill="url(#roofMain)" />
     <polygon points="32,0 52,72 12,72" fill="url(#tiles)" />
@@ -82,7 +71,6 @@
     <path d="M32,-18 L32,2 M27,-11 L37,-11" stroke="#d4a73d" stroke-width="2" stroke-linecap="round" />
   </g>
 
-  <!-- Autumn / park foliage silhouette in foreground (matching mockup) -->
   <g fill="#5b4d34">
     <circle cx="48" cy="435" r="78" fill="#6b5530" />
     <circle cx="135" cy="445" r="74" fill="#52462e" />

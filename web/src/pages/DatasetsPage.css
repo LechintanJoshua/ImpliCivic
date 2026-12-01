@@ -1,20 +1,11 @@
-/* ==========================================================================
-   DatasetsPage — Hero, Stats Strip, Filters, Table/Cards, Pagination & CTA
-   ========================================================================== */
-
 .datasets-page {
   width: 100%;
 }
 
-/* Override generic starter padding on main > section for full-bleed bands */
 .app-main > .datasets-page {
   max-width: none;
   padding: 0;
 }
-
-/* --------------------------------------------------------------------------
-   1. Split Hero Section
-   -------------------------------------------------------------------------- */
 
 .datasets-hero {
   background-color: var(--color-navy-900);
@@ -116,10 +107,6 @@
   border-radius: 2px;
 }
 
-/* --------------------------------------------------------------------------
-   2. Warm Sand Stats Strip
-   -------------------------------------------------------------------------- */
-
 .datasets-stats {
   background-color: var(--color-bg-sand);
   border-bottom: 1px solid var(--color-border);
@@ -159,10 +146,6 @@
   color: var(--color-text-secondary);
 }
 
-/* --------------------------------------------------------------------------
-   3. Catalog Main Area & Filter Form
-   -------------------------------------------------------------------------- */
-
 .datasets-catalog {
   padding-block: var(--space-10) var(--space-12);
   scroll-margin-top: calc(var(--header-height) + var(--space-4));
@@ -190,10 +173,6 @@
   min-height: 44px;
   min-width: 112px;
 }
-
-/* --------------------------------------------------------------------------
-   4. Results Header, Desktop Table & Mobile Cards
-   -------------------------------------------------------------------------- */
 
 .datasets-results__header {
   display: flex;
@@ -256,7 +235,6 @@
   color: var(--color-navy-950);
 }
 
-/* Mobile Stacked Cards */
 .datasets-cards {
   display: none;
   flex-direction: column;
@@ -299,7 +277,6 @@
   justify-content: flex-end;
 }
 
-/* Empty & Loading States */
 .datasets-state {
   background-color: var(--color-bg-surface);
   border: 1px solid var(--color-border);
@@ -320,10 +297,6 @@
   font-size: var(--text-sm);
   margin-bottom: var(--space-5);
 }
-
-/* --------------------------------------------------------------------------
-   5. Pagination, Open Data Callout & Bottom CTA Banner
-   -------------------------------------------------------------------------- */
 
 .datasets-pagination {
   display: flex;
@@ -425,10 +398,6 @@
 .datasets-cta-banner :focus-visible {
   outline-color: var(--color-gold-500);
 }
-
-/* --------------------------------------------------------------------------
-   6. Details Dialog Modal
-   -------------------------------------------------------------------------- */
 
 .dataset-modal-backdrop {
   position: fixed;
@@ -545,10 +514,6 @@
   background-color: var(--color-bg-subtle);
   border-top: 1px solid var(--color-border);
 }
-
-/* --------------------------------------------------------------------------
-   7. Responsive Breakpoints (Tablet & Mobile 375px-768px)
-   -------------------------------------------------------------------------- */
 
 @media (max-width: 960px) {
   .datasets-hero__grid {
