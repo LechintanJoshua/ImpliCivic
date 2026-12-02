@@ -84,7 +84,7 @@ export function ReportIncidentPage() {
       >
         <div className="container">
           <span className="eyebrow">Sesizări / Raportare</span>
-          <h1>Semnalează o problemă</h1>
+          <p className="report-mobile-banner__title">Semnalează o problemă</p>
           <p className="page-banner__subtitle">
             O sesizare clară este primul pas spre un oraș mai bun.
           </p>

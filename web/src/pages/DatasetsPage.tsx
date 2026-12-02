@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { DatasetDetailsModal } from '../components/DatasetDetailsModal';
+import { useAuth } from '../context';
 import { useDatasets } from '../hooks';
 import type { PublicDataset } from '../types';
 import { DATASET_CATEGORIES } from '../utils';
@@ -17,6 +18,7 @@ function getCategoryLabel(category: string): string {
 }
 
 export function DatasetsPage() {
+  const { isAuthenticated, isAdmin } = useAuth();
   const {
     datasets,
     isLoading,
@@ -65,15 +67,20 @@ export function DatasetsPage() {
               Orașul tău, în date.
             </h1>
             <p className="datasets-hero__subtitle">
-              Explorează puncte de interes și informații locale, fără să ai
-              nevoie de un cont.
+              {isAuthenticated
+                ? 'Explorează puncte de interes și informații locale actualizate din Timișoara.'
+                : 'Explorează puncte de interes și informații locale, fără să ai nevoie de un cont.'}
             </p>
             <div className="datasets-hero__actions">
               <a href="#catalog-date" className="btn btn--primary">
                 Explorează datele <span aria-hidden="true">↓</span>
               </a>
-              <Link to="/report" className="datasets-hero__secondary">
-                Raportează un incident <span aria-hidden="true">→</span>
+              <Link
+                to={isAdmin ? '/admin' : '/report'}
+                className="datasets-hero__secondary"
+              >
+                {isAdmin ? 'Gestionare sesizări' : 'Raportează un incident'}{' '}
+                <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
@@ -114,8 +121,16 @@ export function DatasetsPage() {
           </div>
 
           <div className="datasets-stats__item">
-            <span className="datasets-stats__value">Fără cont</span>
-            <span className="datasets-stats__label">acces la date publice</span>
+            <span className="datasets-stats__value">
+              {isAuthenticated ? 'Conectat' : 'Fără cont'}
+            </span>
+            <span className="datasets-stats__label">
+              {isAuthenticated
+                ? isAdmin
+                  ? 'cont administrator'
+                  : 'cont cetățean'
+                : 'acces la date publice'}
+            </span>
           </div>
         </div>
       </section>
@@ -221,20 +236,33 @@ export function DatasetsPage() {
         {!isLoading && !error && datasets.length === 0 && (
           <div className="datasets-state" aria-live="polite">
             <h3 className="datasets-state__title">
-              Nu s-au găsit date conform filtrelor.
+              {hasPrevPage && !hasActiveFilters
+                ? 'Ai ajuns la finalul listei de date publice.'
+                : 'Nu s-au găsit date conform filtrelor.'}
             </h3>
             <p className="datasets-state__desc">
-              Încearcă un alt termen de căutare sau selectează toate categoriile
-              disponibile.
+              {hasPrevPage && !hasActiveFilters
+                ? 'Nu mai există alte puncte de interes pe această pagină.'
+                : 'Încearcă un alt termen de căutare sau selectează toate categoriile disponibile.'}
             </p>
-            {hasActiveFilters && (
+            {hasPrevPage && !hasActiveFilters ? (
               <button
                 type="button"
                 className="btn btn--secondary"
-                onClick={handleResetFilters}
+                onClick={prevPage}
               >
-                Afișează toate datele
+                Înapoi la pagina anterioară
               </button>
+            ) : (
+              hasActiveFilters && (
+                <button
+                  type="button"
+                  className="btn btn--secondary"
+                  onClick={handleResetFilters}
+                >
+                  Afișează toate datele
+                </button>
+              )
             )}
           </div>
         )}

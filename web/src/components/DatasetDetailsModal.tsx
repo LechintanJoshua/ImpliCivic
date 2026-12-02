@@ -20,6 +20,13 @@ export function DatasetDetailsModal({
       return;
     }
 
+    const previousFocused =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
 
     function handleKeyDown(event: KeyboardEvent) {
@@ -29,7 +36,11 @@ export function DatasetDetailsModal({
     }
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocused?.focus();
+    };
   }, [dataset, onClose]);
 
   if (!dataset) {
