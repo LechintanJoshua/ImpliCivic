@@ -74,6 +74,16 @@ Acest document centralizeaza scenariile de testare rulate asupra API-ului de bac
 - **`backend-integration`:** porneste un serviciu `postgres:16`, aplica `internal/db/schema.sql`, compileaza si porneste serverul Go, apoi verifica `GET /api/health`, importul automat din `data/*.csv` (`GET /api/datasets`) si `GET /api/incidents`.
 - **`frontend`:** ruleaza `npm ci`, `npx tsc --noEmit` si `npm run build` in `web/`.
 
+### 2.7. Verificare UI/UX, Responsive (`375px–1280px+`) si Accesibilitate
+| Nr. | Scenariu | Verificare / Flux | Rezultat asteptat | Rezultat obtinut |
+| :--- | :--- | :--- | :--- | :--- |
+| U1 | Navigatie adaptata rolului & meniu mobil | Verificare `Navbar` pentru vizitator anonim, `citizen` si `admin` pe desktop (`1280px`) si mobil (`375px`) | Link-uri specifice rolului, indicator activ, buton hamburger cu `aria-expanded` si inchidere la `Escape` | **Trecut** |
+| U2 | Catalog Date Publice (`DatasetsPage`) | Hero + filtre (`search`, `category`) + tabel semantic desktop (`<th scope="col">`) + carduri mobil + modal `Detalii ->` + paginare | Fara scroll orizontal la `375px`, afisare date reale din `/api/datasets` si stare goala clara | **Trecut** |
+| U3 | Autentificare & Inregistrare | Validare inline (`<label htmlFor>`, `aria-invalid`, `aria-describedby`) si erori API (`401`, `409`) in `aria-live="polite"` | Mesaje clare pe campuri si redirectionare in functie de rol dupa login | **Trecut** |
+| U4 | Raportare & Tichetele mele | Contor caractere titlu (`max 200`), sectiune optionala GPS, filtre rapide status si buton stergere conditionat de `status === 'INREGISTRAT'` | Flux complet aliniat cu mockup-ul; butonul de stergere nu apare pe tichete preluate/rezolvate | **Trecut** |
+| U5 | Panou Administrare (`AdminPage`) | Filtre status/categorie, `Exporta Raport CSV`, tabel desktop / carduri mobil cu dropdown status, `admin_notes` si `Salveaza` | Moderare si export functionale, feedback live prin `role="status"` / `role="alert"` | **Trecut** |
+| U6 | Navigatie din tastatura & build final | Parcurgere `Tab` / `Shift+Tab`, skip-link `#main-content`, `:focus-visible`, `npx tsc --noEmit && npm run build` | Focus vizibil pe toate elementele interactive; 0 erori TypeScript/Vite | **Trecut** |
+
 ---
 
 ## 3. Erori Identificate pe Parcurs si Remediate
