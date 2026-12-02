@@ -29,12 +29,14 @@ In momentul de fata, datele puse la dispozitie la nivel local, cum ar fi locatii
 ## 6. Tehnologii utilizate
 - **Backend:** Go 1.26 (`net/http`, `database/sql`, `encoding/csv`, `encoding/json`, `crypto/hmac`, `golang.org/x/crypto/bcrypt`, `github.com/joho/godotenv`).
 - **Baza de date:** PostgreSQL + driverul `github.com/jackc/pgx/v5`.
-- **Frontend:** HTML5, CSS3, TypeScript, React.
-- **Unelte:** Git, GitHub, `psql`, `curl`.
+- **Frontend:** HTML5, CSS3, TypeScript, React 19 (Vite, React Router).
+- **CI/CD & Unelte:** Git, GitHub Actions, `psql`, `curl`.
 
 ## 7. Structura repository-ului
 ```text
 ImpliCivic/
+├── .github/
+│   └── workflows/ci.yml      # Pipeline CI pentru backend, Postgres si frontend
 ├── cmd/
 │   └── api/                  # Punctul de intrare, server HTTP, middleware si handlere
 ├── internal/
@@ -42,11 +44,17 @@ ImpliCivic/
 │   ├── csvproc/              # Import streaming CSV cu goroutines si export CSV
 │   ├── db/                   # Schema SQL si pool-ul de conexiuni PostgreSQL
 │   └── store/                # Interogari SQL parametrizate pe tabele
+├── web/
+│   ├── public/images/        # Imagini statice pentru interfata
+│   ├── src/                  # Componente, pagini, hooks, context, API client si CSS
+│   ├── .env.example          # Model de configurare pentru URL-ul API-ului
+│   ├── package.json          # Dependintele si scripturile frontend
+│   └── vite.config.ts        # Configurare Vite si proxy pentru /api
 ├── data/                     # Fisiere CSV cu date publice din Timisoara
 ├── docs/                     # Documentatia tehnica si scenariile de testare
 ├── architecture/             # Diagrame PDF de arhitectura si baza de date
 ├── mockup/                   # Mockup-uri PDF pentru interfata
-├── .env.example              # Model de configurare pentru variabilele de mediu
+├── .env.example              # Model de configurare pentru variabilele de mediu backend
 └── go.mod                    # Modulul Go si dependintele proiectului
 ```
 
@@ -55,8 +63,11 @@ ImpliCivic/
 ### Cerinte preliminare
 - **Go** 1.22 sau mai nou (proiectul foloseste Go `1.26.8`)
 - **PostgreSQL** instalat si pornit local
+- **Node.js** (LTS) si **npm** pentru aplicatia frontend
 
-### Pasi de configurare
+### Pasi de configurare si pornire
+
+#### 1. Baza de date si Backend (Go)
 1. **Creeaza utilizatorul si baza de date in PostgreSQL:**
    ```bash
    sudo -u postgres psql -c "CREATE USER implicivic WITH PASSWORD 'alege_o_parola_locala';"
@@ -66,7 +77,7 @@ ImpliCivic/
    ```bash
    psql -h localhost -U implicivic -d implicivic -f internal/db/schema.sql
    ```
-3. **Configureaza variabilele de mediu locale:**
+3. **Configureaza variabilele de mediu locale pentru backend:**
    ```bash
    cp .env.example .env
    ```
@@ -83,10 +94,21 @@ ImpliCivic/
    go run ./cmd/api
    ```
    La prima pornire, serverul verifica conexiunea cu PostgreSQL, importa automat randurile valide din `data/*.csv` in `public_datasets` si asculta pe `http://localhost:8080`.
-5. **Verificare rapida:**
-   ```bash
-   curl -i http://localhost:8080/api/health
-   ```
+
+#### 2. Frontend (React + Vite)
+Intr-un al doilea terminal, din directorul `web/`:
+```bash
+cd web
+cp .env.example .env
+npm install
+npm run dev
+```
+Aplicatia web porneste pe `http://localhost:5173` si comunica cu serverul Go pe `/api`.
+
+#### 3. Verificare rapida
+```bash
+curl -i http://localhost:8080/api/health
+```
 
 ## 9. Documentatia proiectului
 Toate detaliile tehnice si scenariile de testare se gasesc in proiect:
