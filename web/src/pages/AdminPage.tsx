@@ -330,8 +330,8 @@ export function AdminPage() {
         </div>
 
         {isLoading && (
-          <div className="incident-empty" aria-live="polite">
-            <p className="incident-empty__desc">Se încarcă sesizările...</p>
+          <div className="admin-empty" aria-live="polite">
+            <p className="admin-empty__desc">Se încarcă sesizările...</p>
           </div>
         )}
 
@@ -349,11 +349,11 @@ export function AdminPage() {
         )}
 
         {!isLoading && !error && incidents.length === 0 && (
-          <div className="incident-empty" aria-live="polite">
-            <h3 className="incident-empty__title">
+          <div className="admin-empty" aria-live="polite">
+            <h3 className="admin-empty__title">
               Nu există sesizări pentru filtrele selectate.
             </h3>
-            <p className="incident-empty__desc">
+            <p className="admin-empty__desc">
               Modifică filtrele sau exportă lista curentă pentru a genera
               antetul CSV.
             </p>
