@@ -91,9 +91,6 @@ export function DatasetsPage() {
               alt="Catedrala Mitropolitană din Timișoara"
               className="datasets-hero__img"
             />
-            <span className="datasets-hero__caption">
-              Timișoara / Imagine ilustrativă
-            </span>
           </div>
         </div>
       </section>
