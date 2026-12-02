@@ -424,6 +424,16 @@ p:last-child {
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
+.form-select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='%230b2d42' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 12px 12px;
+  cursor: pointer;
+}
+
 .form-textarea {
   min-height: 112px;
   resize: vertical;
