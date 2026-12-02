@@ -104,8 +104,8 @@ export function ReportIncidentPage() {
             <div className="report-intro__divider" aria-hidden="true" />
             <div className="report-intro__media">
               <img
-                src="/timisoara-hero.svg"
-                alt="Imagine ilustrativă din Timișoara"
+                src="/images/timisoara-regimentul-5.jpg"
+                alt="Strada Regimentul 5 Vânători și Piața Unirii din Timișoara"
                 className="report-intro__img"
               />
             </div>

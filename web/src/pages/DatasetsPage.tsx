@@ -80,8 +80,8 @@ export function DatasetsPage() {
 
           <div className="datasets-hero__media">
             <img
-              src="/timisoara-hero.svg"
-              alt="Catedrala Mitropolitană din Timișoara — imagine ilustrativă"
+              src="/images/timisoara-catedrala.jpg"
+              alt="Catedrala Mitropolitană din Timișoara"
               className="datasets-hero__img"
             />
             <span className="datasets-hero__caption">
