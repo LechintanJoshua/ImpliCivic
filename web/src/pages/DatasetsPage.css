@@ -54,25 +54,41 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
+}
+
+.datasets-hero__actions .btn--primary {
+  min-height: 46px;
+  padding-inline: var(--space-6);
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
 }
 
 .datasets-hero__secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
+  min-height: 46px;
+  padding: 0.625rem 1.35rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.08);
   color: var(--color-text-on-dark);
   font-size: var(--text-sm);
   font-weight: 600;
   text-decoration: none;
-  padding: 0.45rem 0.25rem;
-  border-bottom: 1.5px solid rgba(255, 255, 255, 0.35);
-  transition: border-color var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .datasets-hero__secondary:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: var(--color-gold-500);
   color: var(--color-gold-500);
-  border-bottom-color: var(--color-gold-500);
 }
 
 .datasets-hero :focus-visible {
@@ -346,14 +362,6 @@
   font-weight: 600;
 }
 
-.datasets-callout {
-  margin-top: var(--space-8);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-3);
-}
-
 .datasets-cta-banner {
   margin-top: var(--space-8);
   background-color: var(--color-navy-900);
@@ -493,14 +501,6 @@
   overflow-wrap: anywhere;
 }
 
-.dataset-modal__footer {
-  display: flex;
-  justify-content: flex-end;
-  padding: var(--space-4) var(--space-6);
-  background-color: var(--color-bg-subtle);
-  border-top: 1px solid var(--color-border);
-}
-
 @media (max-width: 960px) {
   .datasets-hero__grid {
     grid-template-columns: 1fr;
@@ -535,14 +535,9 @@
     width: 100%;
   }
 
-  .datasets-hero__actions .btn {
-    width: 100%;
-  }
-
+  .datasets-hero__actions .btn,
   .datasets-hero__secondary {
-    justify-content: flex-start;
-    border-bottom: none;
-    padding-left: 0;
+    width: 100%;
   }
 
   .datasets-stats__grid {

@@ -119,12 +119,6 @@ export function DatasetDetailsModal({
             </div>
           </dl>
         </div>
-
-        <div className="dataset-modal__footer">
-          <button type="button" className="btn btn--secondary" onClick={onClose}>
-            Închide
-          </button>
-        </div>
       </div>
     </div>
   );
