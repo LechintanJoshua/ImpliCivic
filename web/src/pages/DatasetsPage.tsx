@@ -368,14 +368,6 @@ export function DatasetsPage() {
           </nav>
         )}
 
-        <aside className="callout datasets-callout" aria-label="Notă sursă date">
-          <strong>Acces liber</strong>
-          <span>
-            Seturi CSV demonstrative · Nu reprezintă date oficiale ale Primăriei
-            Timișoara.
-          </span>
-        </aside>
-
         <section
           className="datasets-cta-banner"
           aria-labelledby="datasets-cta-heading"
